@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import Header from './components/Header'
 import Sidebar from './components/Sidebar'
 import Dashboard from './components/Dashboard'
@@ -13,12 +14,14 @@ import Settings from './components/Settings'
 import AIAssistant from './components/AIAssistant'
 import UserDashboard from './components/UserDashboard'
 import Login from './components/Login'
-import { motion, AnimatePresence } from 'framer-motion'
+import SOAR from './components/SOAR'
+import DigitalVault from './components/DigitalVault'
+import useSecurityStore from './store/useSecurityStore'
+import { ToastContainer, toast } from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.css'
 
 function App() {
-  const [activeTab, setActiveTab] = useState('dashboard')
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
-  const [userRole, setUserRole] = useState('admin') // 'admin' or 'user'
+  const { activeTab, setActiveTab, isLoggedIn, setLoggedIn, userRole, setUserRole, systemStatus, logout } = useSecurityStore()
 
   const renderContent = () => {
     // Shared tabs or role-specific content
@@ -34,22 +37,35 @@ function App() {
       case 'ai-intel': return <AIIntelligence />
       case 'zero-trust': return <ZeroTrust />
       case 'compliance': return <Compliance />
-      case 'settings': return <Settings onLogout={() => setIsLoggedIn(false)} />
+      case 'playbooks': return <SOAR />
+      case 'vault': return <DigitalVault />
+      case 'settings': return <Settings onLogout={logout} />
       default: return userRole === 'admin' ? <Dashboard /> : <UserDashboard />
     }
   }
 
   const handleLogin = (role) => {
     setUserRole(role)
-    setIsLoggedIn(true)
+    setLoggedIn(true)
+    toast.success(`Secure Session Established as ${role === 'admin' ? 'Administrator' : 'Standard User'}`)
   }
 
   if (!isLoggedIn) {
     return <Login onLogin={handleLogin} />
   }
 
+  const statusColor = systemStatus === 'critical' ? '#ff1744' : systemStatus === 'warning' ? '#ffa000' : 'var(--secondary)'
+
   return (
-    <div className="app-container" style={{ display: 'flex', minHeight: '100vh', backgroundColor: 'var(--background)' }}>
+    <div className="app-container" style={{ 
+      display: 'flex', 
+      minHeight: '100vh', 
+      backgroundColor: 'var(--background)',
+      boxShadow: systemStatus !== 'nominal' ? `inset 0 0 100px ${statusColor}22` : 'none',
+      transition: '0.5s',
+      overflow: 'hidden'
+    }}>
+      <ToastContainer position="top-right" theme="dark" pauseOnFocusLoss={false} />
       <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} userRole={userRole} />
       
       <main style={{ flex: 1, padding: '24px', overflowY: 'auto', position: 'relative' }}>

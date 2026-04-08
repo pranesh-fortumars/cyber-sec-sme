@@ -19,12 +19,14 @@ A comprehensive "SOC Command Center" for full visibility across the organization
 *   **SOC Dashboard**: Real-time attack feeds, threat history, and blocking efficiency analytics.
 *   **Network Security**: Intrusion Detection (IDS/IPS) and network segmentation controls.
 *   **Endpoint Security**: Fleet-wide device management for Windows, macOS, and Mobile agents.
-*   **EDR / XDR**: Proactive behavioral analysis and MITRE ATT&CK mapping.
+*   **EDR / XDR**: Proactive behavioral analysis with **Live Remote Forensic Shell**.
+*   **Playbooks (SOAR)**: Automated security orchestration and rapid incident response.
 *   **Compliance & Audit**: Automated posture tracking for ISO 27001, SOC 2, and GDPR.
 
 ### 👤 Standard User (Consumer Side)
 A focused "Personal Protection Hub" for standard employees.
 *   **My Protection**: Personalized trust score and device health monitoring.
+*   **Identity Vault**: End-to-end encrypted storage for MFA seeds and sensitive credentials.
 *   **Phishing Defense**: Real-time reporting of suspicious links and attachments.
 *   **My Devices**: Self-service management for personal work devices.
 *   **Identity Management**: Secure MFA/2FA configuration and session logs.
@@ -57,6 +59,8 @@ A focused "Personal Protection Hub" for standard employees.
 ## 🛠️ Technical Stack
 
 *   **Frontend**: React.js with Vite for ultra-fast HMR.
+*   **State Management**: **Zustand** for high-performance global security telemetry.
+*   **Notifications**: **React-Toastify** for enterprise-grade alert dispatching.
 *   **Styling**: Premium "Neon Sentinel" aesthetic using Vanilla CSS and CSS Variables.
 *   **Animations**: Framer Motion for smooth transitions and interactive micro-animations.
 *   **Data Visualization**: Recharts for high-fidelity security analytics.

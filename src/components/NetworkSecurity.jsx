@@ -1,9 +1,11 @@
-import React from 'react'
-import { Globe, Shield, Activity, List, Lock, AlertTriangle, CheckCircle, Wifi, Database } from 'lucide-react'
+import React, { useState } from 'react'
+import { Globe, Shield, Activity, List, Lock, AlertTriangle, CheckCircle, Wifi, Database, Layers, ArrowRight, Zap } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, AreaChart, Area } from 'recharts'
 
 const NetworkSecurity = () => {
+  const [activeZone, setActiveZone] = useState('Corporate')
+  
   const trafficData = [
     { time: '00:00', load: 30, blocked: 5 },
     { time: '04:00', load: 45, blocked: 8 },
@@ -21,12 +23,12 @@ const NetworkSecurity = () => {
   ]
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: '24px' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 340px', gap: '24px' }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
         {/* Traffic Matrix */}
         <motion.div className="glass-card" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-            <h3 className="display-font" style={{ fontSize: '1.25rem' }}>Next-Gen Firewall Dashboard</h3>
+            <h3 className="display-font" style={{ fontSize: '1.25rem' }}>Next-Gen Firewall throughput</h3>
             <div style={{ display: 'flex', gap: '8px' }}>
               <span className="status-indicator status-safe"></span>
               <span style={{ fontSize: '0.8rem', color: 'var(--on-surface-variant)' }}>Packet Inspection Active</span>
@@ -50,8 +52,47 @@ const NetworkSecurity = () => {
           </div>
         </motion.div>
 
+        {/* Traffic Segmentation Matrix (Advanced) */}
+        <motion.div className="glass-card neo-glow" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+           <h3 className="display-font" style={{ fontSize: '1.25rem', marginBottom: '20px' }}>Virtual Micro-Segmentation (VMS)</h3>
+           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
+             {['Corporate', 'Production', 'Guest'].map((zone) => (
+               <div 
+                key={zone}
+                onMouseEnter={() => setActiveZone(zone)}
+                style={{ 
+                  padding: '16px', 
+                  borderRadius: '12px', 
+                  background: activeZone === zone ? 'rgba(0, 229, 255, 0.05)' : 'rgba(255,255,255,0.02)',
+                  border: activeZone === zone ? '1px solid var(--primary-container)' : '1px solid var(--glass-border)',
+                  cursor: 'pointer',
+                  transition: '0.2s'
+                }}
+               >
+                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
+                    <Layers size={18} color={activeZone === zone ? 'var(--primary-container)' : 'var(--on-surface-variant)'} />
+                    <span className="status-indicator status-safe"></span>
+                 </div>
+                 <h4 style={{ fontSize: '0.9rem', fontWeight: 700 }}>{zone} Zone</h4>
+                 <p style={{ fontSize: '0.75rem', color: 'var(--on-surface-variant)', marginTop: '4px' }}>84 Entities</p>
+               </div>
+             ))}
+           </div>
+           
+           <div style={{ marginTop: '20px', padding: '16px', background: 'var(--surface-high)', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '20px' }}>
+              <div style={{ flex: 1 }}>
+                 <p style={{ fontSize: '0.85rem', fontWeight: 600 }}>Policy Rule [ALLOW]: {activeZone} → Database_Farm</p>
+                 <p style={{ fontSize: '0.75rem', color: 'var(--on-surface-variant)' }}>TLS 1.3 | AES-256-GCM | Port 443</p>
+              </div>
+              <ArrowRight size={20} color="var(--primary-container)" />
+              <div style={{ background: 'rgba(0,0,0,0.2)', padding: '8px 16px', borderRadius: '8px' }}>
+                 <Database size={20} color="var(--primary-container)" />
+              </div>
+           </div>
+        </motion.div>
+
         {/* IDS/IPS Logs */}
-        <motion.div className="glass-card" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+        <motion.div className="glass-card" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <h3 className="display-font" style={{ fontSize: '1.2rem', marginBottom: '20px' }}>Intrusion Logs (IDS/IPS)</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {alerts.map(alert => (
@@ -95,10 +136,11 @@ const NetworkSecurity = () => {
             <h4 className="display-font" style={{ fontSize: '1rem' }}>SaaS API Firewall</h4>
           </div>
           <p style={{ fontSize: '0.8rem', color: 'var(--on-surface-variant)', lineHeight: 1.5, marginBottom: '16px' }}>
-            Real-time monitoring of SaaS integrations (Office365, Slack, AWS). Blocking anomalous traffic spikes.
+            Real-time monitoring of SaaS integrations. Active filtering of anomalous traffic signatures.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', padding: '12px', background: 'rgba(255,23,68,0.1)', borderRadius: '8px' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#ff1744' }}>0 ACTIVE THREATS</span>
+            <Zap size={16} color="#ff1744" style={{ marginRight: '8px' }} />
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#ff1744' }}>DDoS PROTECTION ACTIVE</span>
           </div>
         </div>
       </div>

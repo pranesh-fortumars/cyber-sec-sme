@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Monitor, Smartphone, Tablet, Laptop, ShieldCheck, ShieldAlert, FileText, Settings, Database, Activity, Terminal, DownloadCloud, AlertOctagon, MoreVertical, Search, CheckCircle } from 'lucide-react'
+import { Monitor, Smartphone, Tablet, Laptop, ShieldCheck, ShieldAlert, FileText, Settings, Database, Activity, Terminal, DownloadCloud, AlertOctagon, MoreVertical, Search, CheckCircle, Code } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Label } from 'recharts'
 
@@ -9,6 +9,13 @@ const EndpointSecurity = () => {
     { id: 2, name: 'MacBook-Pro-CEO', os: 'macOS Sonoma', type: 'Laptop', status: 'Isolated', health: 45, lastPatch: '5m ago' },
     { id: 3, name: 'iPad-Marketing', os: 'iOS 17', type: 'Tablet', status: 'Protected', health: 100, lastPatch: 'Yesterday' },
     { id: 4, name: 'Android-Dev-09', os: 'Android 14', type: 'Smartphone', status: 'Warning', health: 72, lastPatch: '3d ago' },
+  ])
+
+  const [shellActive, setShellActive] = useState(false)
+  const [shellOutput, setShellOutput] = useState([
+    'Initializing Secure Forensic Shell...',
+    'Connecting to [MacBook-Pro-CEO]...',
+    'Success. Fetching active process tree...',
   ])
 
   const osDistribution = [
@@ -72,8 +79,47 @@ const EndpointSecurity = () => {
           </div>
         </motion.div>
 
+        {/* Remote Forensic Shell (Advanced) */}
+        <motion.div className="glass-card neo-glow" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <Terminal size={24} color="var(--primary-container)" />
+              <h3 className="display-font" style={{ fontSize: '1.25rem' }}>Remote Forensic Terminal</h3>
+            </div>
+            <button 
+              onClick={() => setShellActive(!shellActive)}
+              style={{ all: 'unset', background: shellActive ? '#ff1744' : 'var(--surface-high)', color: '#fff', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}
+            >
+              {shellActive ? 'Disconnect Shell' : 'Initialize Remote Shell'}
+            </button>
+          </div>
+          
+          <div style={{ height: '240px', background: '#000', borderRadius: '12px', padding: '20px', position: 'relative', overflow: 'hidden', border: '1px solid var(--glass-border)' }}>
+            <AnimatePresence>
+              {shellActive ? (
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ height: '100%', fontFamily: 'monospace', fontSize: '0.85rem', color: '#00ff00', lineHeight: 1.6, overflowY: 'auto' }}>
+                   {shellOutput.map((line, i) => (
+                     <div key={i} style={{ display: 'flex', gap: '8px' }}>
+                       <span style={{ opacity: 0.5 }}>{'>'}</span>
+                       <span>{line}</span>
+                     </div>
+                   ))}
+                   <div style={{ display: 'flex', gap: '8px' }}>
+                      <span style={{ opacity: 0.5 }}>{'>'}</span>
+                      <span className="pulse" style={{ width: '8px', height: '16px', background: '#00ff00', display: 'inline-block' }}></span>
+                   </div>
+                </motion.div>
+              ) : (
+                <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--on-surface-variant)', fontSize: '0.9rem', textAlign: 'center' }}>
+                   Secure terminal session inactive. <br/> Select a device and initialize for live investigation.
+                </div>
+              )}
+            </AnimatePresence>
+          </div>
+        </motion.div>
+
         {/* EDR Alerts */}
-        <motion.div className="glass-card neo-glow-error" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+        <motion.div className="glass-card neo-glow-error" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
             <AlertOctagon size={24} color="#ff1744" />
             <h3 className="display-font" style={{ fontSize: '1.25rem' }}>EDR Behavioral Alerts</h3>
@@ -97,7 +143,7 @@ const EndpointSecurity = () => {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
         <motion.div className="glass-card" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
           <h4 className="display-font" style={{ fontSize: '1.1rem', marginBottom: '16px' }}>Vulnerability Scan Results</h4>
-          <div style={{ width: '100%', height: '240px' }}>
+          <div style={{ width: '100%', height: '200px' }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={osDistribution} layout="vertical">
                 <XAxis type="number" hide />
@@ -109,11 +155,11 @@ const EndpointSecurity = () => {
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '16px' }}>
              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.85rem', color: 'var(--on-surface-variant)' }}>Critical Patches Available</span>
+                <span style={{ fontSize: '0.85rem', color: 'var(--on-surface-variant)' }}>Critical Patches</span>
                 <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#ff1744' }}>14</span>
              </div>
              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.85rem', color: 'var(--on-surface-variant)' }}>Protected Endpoints</span>
+                <span style={{ fontSize: '0.85rem', color: 'var(--on-surface-variant)' }}>Protected</span>
                 <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--secondary)' }}>85%</span>
              </div>
           </div>
@@ -122,42 +168,37 @@ const EndpointSecurity = () => {
         <motion.div className="glass-card neo-glow" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
             <DownloadCloud size={24} color="var(--primary-container)" />
-            <h4 className="display-font" style={{ fontSize: '1rem' }}>Auto-Patch Management</h4>
+            <h4 className="display-font" style={{ fontSize: '1rem' }}>AI Auto-Patch Management</h4>
           </div>
           <p style={{ fontSize: '0.75rem', color: 'var(--on-surface-variant)', lineHeight: 1.5, marginBottom: '16px' }}>
-            Scheduled updates are currently active for the Windows and macOS fleet. AI-driven patch prioritization for critical vulnerabilities.
+            Scheduled updates active. AI-driven prioritization for critical vulnerabilities.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             <div style={{ background: 'rgba(255,255,255,0.03)', padding: '12px', borderRadius: '8px', fontSize: '0.8rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
-                <span>Scheduled Session</span>
-                <span style={{ color: 'var(--primary-container)', fontWeight: 600 }}>TONIGHT, 02:00 AM</span>
+                <span>Session</span>
+                <span style={{ color: 'var(--primary-container)', fontWeight: 600 }}>02:00 AM</span>
               </div>
               <div style={{ width: '100%', height: '2px', background: 'var(--surface-high)', borderRadius: '1px' }}>
                 <div style={{ width: '40%', height: '100%', background: 'var(--primary-container)' }} />
               </div>
             </div>
-            <button className="sidebar-link" style={{ fontSize: '0.8rem', background: 'var(--surface-high)', padding: '10px' }}>Configure Patch Strategy</button>
           </div>
         </motion.div>
         
         <motion.div className="glass-card" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
-            <Terminal size={20} color="var(--on-surface-variant)" />
-            <h4 className="display-font" style={{ fontSize: '1rem' }}>Device Control Policy</h4>
+            <ShieldCheck size={20} color="var(--on-surface-variant)" />
+            <h4 className="display-font" style={{ fontSize: '1rem' }}>Device Control</h4>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem' }}>
-                <span>USB Storage Blocking</span>
+                <span>USB Blocking</span>
                 <span style={{ color: 'var(--secondary)' }}>Active</span>
              </div>
              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem' }}>
-                <span>Local Admin Access</span>
+                <span>Admin Rights</span>
                 <span style={{ color: '#ffb300' }}>Limited</span>
-             </div>
-             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem' }}>
-                <span>Screen Capture Protection</span>
-                <span style={{ color: 'var(--secondary)' }}>Active</span>
              </div>
           </div>
         </motion.div>

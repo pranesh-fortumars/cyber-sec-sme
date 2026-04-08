@@ -1,7 +1,10 @@
 import React from 'react'
-import { Bell, Search, UserCircle, ShieldAlert } from 'lucide-react'
+import { Bell, Search, UserCircle, LogOut } from 'lucide-react'
+import useSecurityStore from '../store/useSecurityStore'
 
 const Header = ({ activeTab, userRole }) => {
+  const { logout } = useSecurityStore()
+
   return (
     <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
       <div>
@@ -41,12 +44,21 @@ const Header = ({ activeTab, userRole }) => {
           <Bell size={20} />
         </button>
 
-        <button 
+        <div 
           className="glass-card" 
-          style={{ padding: '6px 16px', borderRadius: '100px', color: '#fff', display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}
+          style={{ padding: '6px 16px', borderRadius: '100px', color: '#fff', display: 'flex', alignItems: 'center', gap: '10px' }}
         >
           <UserCircle size={20} color={userRole === 'admin' ? 'var(--primary-container)' : 'var(--secondary)'} />
           <span style={{ fontWeight: 500, fontSize: '0.9rem' }}>{userRole === 'admin' ? 'Security Admin' : 'Standard User'}</span>
+        </div>
+
+        <button 
+          onClick={logout}
+          className="glass-card" 
+          style={{ padding: '10px', borderRadius: '50%', color: '#ff1744', cursor: 'pointer', border: '1px solid rgba(255,23,68,0.2)' }}
+          title="Logout"
+        >
+          <LogOut size={20} />
         </button>
       </div>
     </header>
