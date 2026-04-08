@@ -1,0 +1,27 @@
+# Schema for Cyber-Sec Platform
+# Using Firebase Data Connect (PostgreSQL)
+
+type User @table {
+  id: UUID! @default(expr: "uuid_generate_v4()")
+  email: String! @unique
+  role: String! # 'admin' or 'user'
+  lastLogin: Timestamp
+}
+
+type ThreatEvent @table {
+  id: UUID! @default(expr: "uuid_generate_v4()")
+  type: String!
+  origin: String!
+  target: String!
+  severity: String! # 'Critical', 'High', 'Medium', 'Low'
+  timestamp: Timestamp! @default(expr: "request.time")
+}
+
+type Endpoint @table {
+  id: UUID! @default(expr: "uuid_generate_v4()")
+  name: String!
+  os: String!
+  status: String!
+  health: Int!
+  owner: User
+}

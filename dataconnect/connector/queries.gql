@@ -1,0 +1,31 @@
+# Queries for the Cyber-Sec Platform
+
+query GetThreats {
+  threatEvents(orderBy: { timestamp: DESC }) {
+    id
+    type
+    origin
+    target
+    severity
+    timestamp
+  }
+}
+
+query GetEndpoints {
+  endpoints {
+    id
+    name
+    os
+    status
+    health
+  }
+}
+
+mutation CreateThreat($type: String!, $origin: String!, $target: String!, $severity: String!) {
+  threatEvent_insert(data: {
+    type: $type
+    origin: $origin
+    target: $target
+    severity: $severity
+  })
+}

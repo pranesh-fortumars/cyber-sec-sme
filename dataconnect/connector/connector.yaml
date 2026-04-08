@@ -1,0 +1,5 @@
+connectorId: "cybersec-connector"
+generate:
+  javascriptSdk:
+    outputDir: "../../src/generated"
+    package: "@cybersec/sdk"

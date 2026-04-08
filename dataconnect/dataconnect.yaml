@@ -1,0 +1,11 @@
+specVersion: "v1beta"
+serviceId: "cybersec-service"
+location: "us-central1"
+schema:
+  datasource:
+    postgresql:
+      database: "cybersec_db"
+      cloudSql:
+        instanceId: "cybersec-instance"
+connectorDirs:
+  - "connector"
