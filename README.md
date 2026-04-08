@@ -73,7 +73,7 @@ npm install
 
 ### Development Server
 ```bash
-npm run dev
+command : npm run dev
 ```
 
 ### Credentials (Demo)
