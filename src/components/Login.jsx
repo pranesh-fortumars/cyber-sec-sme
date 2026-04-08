@@ -1,17 +1,24 @@
 import React, { useState } from 'react'
-import { ShieldCheck, Lock, Mail, ChevronRight, Fingerprint, ShieldAlert } from 'lucide-react'
+import { ShieldCheck, Lock, Mail, ChevronRight, Fingerprint, ShieldAlert, User, Shield as ShieldIcon } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 const Login = ({ onLogin }) => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
+  const [role, setRole] = useState('admin') // Default for demo
 
   const handleSubmit = (e) => {
     e.preventDefault()
     setLoading(true)
     setTimeout(() => {
-      onLogin()
+      // Logic: if email starts with 'admin', force admin. If starts with 'user', force user. 
+      // Otherwise use the toggle.
+      let finalRole = role
+      if (email.toLowerCase().startsWith('admin')) finalRole = 'admin'
+      if (email.toLowerCase().startsWith('user')) finalRole = 'user'
+      
+      onLogin(finalRole)
       setLoading(false)
     }, 1500)
   }
@@ -26,8 +33,8 @@ const Login = ({ onLogin }) => {
       padding: '24px'
     }}>
       <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
         className="glass-card neo-glow"
         style={{ width: '100%', maxWidth: '440px', padding: '40px' }}
       >
@@ -39,19 +46,65 @@ const Login = ({ onLogin }) => {
             Cyber-Sec-Main
           </h1>
           <p style={{ color: 'var(--on-surface-variant)', fontSize: '0.9rem' }}>
-            Secure Enterprise Gateway v2.4.0
+            Secure Enterprise Gateway v2.4.5
           </p>
+        </div>
+
+        {/* Role Selector */}
+        <div style={{ display: 'flex', gap: '12px', marginBottom: '24px', background: 'var(--surface-lowest)', padding: '4px', borderRadius: '12px' }}>
+          <button 
+            type="button"
+            onClick={() => setRole('admin')}
+            style={{ 
+              flex: 1, 
+              padding: '12px', 
+              borderRadius: '8px', 
+              border: 'none', 
+              background: role === 'admin' ? 'var(--primary-container)' : 'transparent',
+              color: role === 'admin' ? 'var(--on-primary-container)' : 'var(--on-surface-variant)',
+              fontWeight: 700,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              cursor: 'pointer',
+              transition: '0.2s'
+            }}
+          >
+            <ShieldIcon size={16} /> Admin
+          </button>
+          <button 
+            type="button"
+            onClick={() => setRole('user')}
+            style={{ 
+              flex: 1, 
+              padding: '12px', 
+              borderRadius: '8px', 
+              border: 'none', 
+              background: role === 'user' ? 'var(--primary-container)' : 'transparent',
+              color: role === 'user' ? 'var(--on-primary-container)' : 'var(--on-surface-variant)',
+              fontWeight: 700,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              cursor: 'pointer',
+              transition: '0.2s'
+            }}
+          >
+            <User size={16} /> User
+          </button>
         </div>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <label style={{ fontSize: '0.85rem', color: 'var(--on-surface-variant)', fontWeight: 600 }}>Security ID / Email</label>
+            <label style={{ fontSize: '0.85rem', color: 'var(--on-surface-variant)', fontWeight: 600 }}>Identity Email</label>
             <div style={{ position: 'relative' }}>
               <Mail size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: 'var(--on-surface-variant)' }} />
               <input 
-                type="email" 
+                type="text" 
                 required
-                placeholder="admin@cybersec.ai"
+                placeholder={role === 'admin' ? 'admin@cybersec.ai' : 'user@cybersec.ai'}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 style={{ 
@@ -68,7 +121,7 @@ const Login = ({ onLogin }) => {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <label style={{ fontSize: '0.85rem', color: 'var(--on-surface-variant)', fontWeight: 600 }}>Zero-Trust Credentials</label>
+            <label style={{ fontSize: '0.85rem', color: 'var(--on-surface-variant)', fontWeight: 600 }}>Security Passcode</label>
             <div style={{ position: 'relative' }}>
               <Lock size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: 'var(--on-surface-variant)' }} />
               <input 
@@ -90,13 +143,6 @@ const Login = ({ onLogin }) => {
             </div>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.85rem', color: 'var(--on-surface-variant)' }}>
-              <input type="checkbox" style={{ accentColor: 'var(--primary-container)' }} /> Remember this device
-            </label>
-            <a href="#" style={{ color: 'var(--primary-container)', fontSize: '0.85rem', textDecoration: 'none' }}>MFA Issues?</a>
-          </div>
-
           <button 
             type="submit" 
             disabled={loading}
@@ -116,10 +162,8 @@ const Login = ({ onLogin }) => {
               transition: 'var(--transition-fast)',
               boxShadow: '0 8px 24px rgba(0, 229, 255, 0.2)'
             }}
-            onMouseOver={(e) => e.target.style.opacity = 0.9}
-            onMouseOut={(e) => e.target.style.opacity = 1}
           >
-            {loading ? 'Authenticating...' : 'Establish Secure Session'}
+            {loading ? 'Validating Handshake...' : `Login as ${role === 'admin' ? 'Administrator' : 'Standard User'}`}
             <ChevronRight size={20} />
           </button>
         </form>
@@ -127,7 +171,7 @@ const Login = ({ onLogin }) => {
         <div style={{ marginTop: '32px', textAlign: 'center', borderTop: '1px solid var(--glass-border)', paddingTop: '24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', color: 'var(--secondary)', fontSize: '0.8rem', fontWeight: 600 }}>
             <Fingerprint size={16} />
-            <span>Encrypted with RSA-4096</span>
+            <span>Biometric TSM Active</span>
           </div>
         </div>
       </motion.div>

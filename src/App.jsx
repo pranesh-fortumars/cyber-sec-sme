@@ -11,16 +11,22 @@ import ZeroTrust from './components/ZeroTrust'
 import Compliance from './components/Compliance'
 import Settings from './components/Settings'
 import AIAssistant from './components/AIAssistant'
+import UserDashboard from './components/UserDashboard'
 import Login from './components/Login'
 import { motion, AnimatePresence } from 'framer-motion'
 
 function App() {
   const [activeTab, setActiveTab] = useState('dashboard')
   const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [userRole, setUserRole] = useState('admin') // 'admin' or 'user'
 
   const renderContent = () => {
+    // Shared tabs or role-specific content
+    if (activeTab === 'dashboard') {
+      return userRole === 'admin' ? <Dashboard /> : <UserDashboard />
+    }
+    
     switch (activeTab) {
-      case 'dashboard': return <Dashboard />
       case 'anti-phishing': return <AntiPhishing />
       case 'network': return <NetworkSecurity />
       case 'endpoint': return <EndpointSecurity />
@@ -29,20 +35,25 @@ function App() {
       case 'zero-trust': return <ZeroTrust />
       case 'compliance': return <Compliance />
       case 'settings': return <Settings onLogout={() => setIsLoggedIn(false)} />
-      default: return <Dashboard />
+      default: return userRole === 'admin' ? <Dashboard /> : <UserDashboard />
     }
   }
 
+  const handleLogin = (role) => {
+    setUserRole(role)
+    setIsLoggedIn(true)
+  }
+
   if (!isLoggedIn) {
-    return <Login onLogin={() => setIsLoggedIn(true)} />
+    return <Login onLogin={handleLogin} />
   }
 
   return (
     <div className="app-container" style={{ display: 'flex', minHeight: '100vh', backgroundColor: 'var(--background)' }}>
-      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} userRole={userRole} />
       
       <main style={{ flex: 1, padding: '24px', overflowY: 'auto', position: 'relative' }}>
-        <Header activeTab={activeTab} />
+        <Header activeTab={activeTab} userRole={userRole} />
         
         <AnimatePresence mode="wait">
           <motion.div

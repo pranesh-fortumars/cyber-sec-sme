@@ -1,7 +1,7 @@
 import React from 'react'
 import { Bell, Search, UserCircle, ShieldAlert } from 'lucide-react'
 
-const Header = ({ activeTab }) => {
+const Header = ({ activeTab, userRole }) => {
   return (
     <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
       <div>
@@ -9,7 +9,7 @@ const Header = ({ activeTab }) => {
           {activeTab.replace('-', ' ')}
         </h1>
         <p style={{ color: 'var(--on-surface-variant)', fontSize: '0.9rem' }}>
-          Real-time security analytics and management system.
+          {userRole === 'admin' ? 'Real-time security analytics and management system.' : 'Your personal security monitoring hub.'}
         </p>
       </div>
 
@@ -45,8 +45,8 @@ const Header = ({ activeTab }) => {
           className="glass-card" 
           style={{ padding: '6px 16px', borderRadius: '100px', color: '#fff', display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}
         >
-          <UserCircle size={20} color="var(--primary-container)" />
-          <span style={{ fontWeight: 500, fontSize: '0.9rem' }}>Security Admin</span>
+          <UserCircle size={20} color={userRole === 'admin' ? 'var(--primary-container)' : 'var(--secondary)'} />
+          <span style={{ fontWeight: 500, fontSize: '0.9rem' }}>{userRole === 'admin' ? 'Security Admin' : 'Standard User'}</span>
         </button>
       </div>
     </header>

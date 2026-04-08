@@ -13,8 +13,8 @@ import {
   FileCheck 
 } from 'lucide-react'
 
-const Sidebar = ({ activeTab, setActiveTab }) => {
-  const links = [
+const Sidebar = ({ activeTab, setActiveTab, userRole }) => {
+  const adminLinks = [
     { id: 'dashboard', label: 'SOC Dashboard', icon: LayoutDashboard },
     { id: 'anti-phishing', label: 'Anti-Phishing', icon: Mail },
     { id: 'network', label: 'Network Security', icon: Globe },
@@ -25,8 +25,17 @@ const Sidebar = ({ activeTab, setActiveTab }) => {
     { id: 'zero-trust', label: 'Zero Trust Access', icon: Lock },
     { id: 'compliance', label: 'Compliance & Audit', icon: FileCheck },
     { divider: true },
-    { id: 'settings', label: 'Settings', icon: Settings },
+    { id: 'settings', label: 'Account Settings', icon: Settings },
   ]
+
+  const userLinks = [
+    { id: 'dashboard', label: 'My Protection', icon: LayoutDashboard },
+    { id: 'anti-phishing', label: 'Phishing Defense', icon: Mail },
+    { id: 'endpoint', label: 'My Devices', icon: MonitorSmartphone },
+    { id: 'settings', label: 'Profile Settings', icon: Settings },
+  ]
+
+  const links = userRole === 'admin' ? adminLinks : userLinks
 
   return (
     <aside style={{ width: '280px', height: '100vh', backgroundColor: 'var(--surface-low)', padding: '24px', borderRight: '1px solid var(--glass-border)' }}>
