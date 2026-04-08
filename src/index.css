@@ -115,6 +115,35 @@ h1, h2, h3, h4, .display-font {
 .status-alert { background: #ff1744; box-shadow: 0 0 8px #ff1744; }
 .status-warning { background: #ffb300; box-shadow: 0 0 8px #ffb300; }
 
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--background);
+  transition: opacity 0.3s ease;
+}
+
+/* Responsiveness */
+@media (max-width: 1200px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr !important;
+  }
+  aside {
+    display: none; /* Mobile menu can be added later */
+  }
+}
+
+/* Transitions */
+.fade-enter { opacity: 0; }
+.fade-enter-active { opacity: 1; transition: opacity 200ms ease-in; }
+.fade-exit { opacity: 1; }
+.fade-exit-active { opacity: 0; transition: opacity 200ms ease-out; }
+
 ::-webkit-scrollbar {
   width: 6px;
 }

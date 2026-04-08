@@ -11,10 +11,12 @@ import ZeroTrust from './components/ZeroTrust'
 import Compliance from './components/Compliance'
 import Settings from './components/Settings'
 import AIAssistant from './components/AIAssistant'
+import Login from './components/Login'
 import { motion, AnimatePresence } from 'framer-motion'
 
 function App() {
   const [activeTab, setActiveTab] = useState('dashboard')
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
 
   const renderContent = () => {
     switch (activeTab) {
@@ -26,9 +28,13 @@ function App() {
       case 'ai-intel': return <AIIntelligence />
       case 'zero-trust': return <ZeroTrust />
       case 'compliance': return <Compliance />
-      case 'settings': return <Settings />
+      case 'settings': return <Settings onLogout={() => setIsLoggedIn(false)} />
       default: return <Dashboard />
     }
+  }
+
+  if (!isLoggedIn) {
+    return <Login onLogin={() => setIsLoggedIn(true)} />
   }
 
   return (
